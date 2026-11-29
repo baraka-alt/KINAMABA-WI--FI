@@ -2,17 +2,65 @@
 <html>
 <head>
     <title>Kinamba Wi-Fi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            background: #101820;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        .box {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 350px;
+            margin: auto;
+        }
+
+        input, button {
+            width: 90%;
+            padding: 13px;
+            margin: 10px 0;
+            border-radius: 7px;
+            border: none;
+        }
+
+        button {
+            background: #16a34a;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Welcome to Kinamba Wi-Fi</h1>
-    <p>Please enter your voucher details</p>
+
+<div class="box">
+    <h1>Kinamba Wi-Fi</h1>
+
+    <p>Welcome to Kinamba Wi-Fi</p>
+
+    <p>Enter your voucher details</p>
 
     <form>
-        <input type="text" placeholder="Voucher Username">
-        <br><br>
-        <input type="password" placeholder="Voucher Password">
-        <br><br>
+        <input type="text"
+        name="username"
+        placeholder="Voucher Username"
+        required>
+
+        <input type="password"
+        name="password"
+        placeholder="Voucher Password"
+        required>
+
         <button type="submit">CONNECT</button>
     </form>
+
+</div>
+
 </body>
 </html>
