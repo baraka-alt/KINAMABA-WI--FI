@@ -2,39 +2,43 @@
 <html lang="sw">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kinamba Wi-Fi Admin</title>
 
 <style>
 body {
-    font-family: Arial;
-    background: #eef2f7;
-    margin: 0;
+  font-family: Arial;
+  background: #eef2f7;
+  margin: 0;
 }
 header {
-    background: #063b70;
-    color: white;
-    padding: 22px;
-    text-align: center;
+  background: #063b70;
+  color: white;
+  padding: 20px;
+  text-align: center;
 }
-.container {
-    padding: 15px;
-}
+.container { padding: 15px; }
 .card {
-    background: white;
-    padding: 20px;
-    margin: 12px 0;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px #ccc;
+  background: white;
+  padding: 18px;
+  margin-bottom: 15px;
+  border-radius: 10px;
 }
-h2 { color: #063b70; }
+input {
+  width: 95%;
+  padding: 12px;
+  margin: 7px 0;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+}
 button {
-    background: #063b70;
-    color: white;
-    padding: 12px;
-    border: none;
-    border-radius: 7px;
+  background: #063b70;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
 }
+.delete { background: red; }
 </style>
 </head>
 
@@ -48,36 +52,95 @@ button {
 <div class="container">
 
 <div class="card">
-<h2>👥 Customers</h2>
-<p>Manage Wi-Fi customers</p>
-<button>Manage Customers</button>
+<h2>👥 Manage Customers</h2>
+
+<input id="name" placeholder="Customer Name">
+<input id="phone" placeholder="Phone Number">
+
+<button onclick="addCustomer()">Add Customer</button>
 </div>
 
 <div class="card">
-<h2>🎟️ Vouchers</h2>
-<p>Create and manage vouchers</p>
-<button>Manage Vouchers</button>
-</div>
-
-<div class="card">
-<h2>📦 Packages</h2>
-<p>Manage internet packages</p>
-<button>Manage Packages</button>
-</div>
-
-<div class="card">
-<h2>💰 Payments</h2>
-<p>Manage customer payments</p>
-<button>View Payments</button>
-</div>
-
-<div class="card">
-<h2>📊 Reports</h2>
-<p>View business reports</p>
-<button>View Reports</button>
+<h2>Customer List</h2>
+<h3 id="count">Total Customers: 0</h3>
+<div id="customers"></div>
 </div>
 
 </div>
+
+<script>
+
+let customers = JSON.parse(
+ localStorage.getItem("kinambaCustomers") || "[]"
+);
+
+function displayCustomers() {
+ document.getElementById("count").innerText =
+ "Total Customers: " + customers.length;
+
+ let output = "";
+
+ customers.forEach((customer, index) => {
+ output += `
+ <div class="card">
+ <b>${escapeHTML(customer.name)}</b><br>
+ ${escapeHTML(customer.phone)}<br><br>
+ <button class="delete"
+ onclick="deleteCustomer(${index})">
+ Delete
+ </button>
+ </div>`;
+ });
+
+ document.getElementById("customers").innerHTML = output;
+}
+
+function escapeHTML(value) {
+ return String(value).replace(/[&<>"']/g, char => ({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ })[char]);
+}
+
+function addCustomer() {
+ let name = document.getElementById("name").value.trim();
+ let phone = document.getElementById("phone").value.trim();
+
+ if (!name || !phone) {
+ alert("Jaza taarifa zote!");
+ return;
+ }
+
+ customers.push({name, phone});
+
+ localStorage.setItem(
+ "kinambaCustomers",
+ JSON.stringify(customers)
+ );
+
+ document.getElementById("name").value = "";
+ document.getElementById("phone").value = "";
+
+ displayCustomers();
+}
+
+function deleteCustomer(index) {
+ if (confirm("Una uhakika unataka kufuta mteja?")) {
+ customers.splice(index, 1);
+ localStorage.setItem(
+ "kinambaCustomers",
+ JSON.stringify(customers)
+ );
+ displayCustomers();
+ }
+}
+
+displayCustomers();
+
+</script>
 
 </body>
 </html>
