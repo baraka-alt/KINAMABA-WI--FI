@@ -216,5 +216,67 @@ document.getElementById("voucherList").innerHTML = output;
 }
 
 showVouchers();
+</script><h2>M-Pesa - Usimamizi wa Malipo</h2>
+
+<div>
+  <label>Jina la mteja:</label>
+  <input type="text" id="payName" placeholder="Jina la mteja">
+
+  <label>Namba ya simu:</label>
+  <input type="tel" id="payPhone" placeholder="07XXXXXXXX">
+
+  <label>Kiasi alicholipa (TSh):</label>
+  <input type="number" id="payAmount" placeholder="Kiasi">
+
+  <label>Namba ya muamala:</label>
+  <input type="text" id="payReference" placeholder="Mfano: QWE123456">
+
+  <button onclick="savePayment()">Hifadhi Malipo</button>
+</div>
+
+<h3>Orodha ya Malipo</h3>
+<div id="paymentList"></div>
+
+<script>
+function savePayment() {
+  let name = document.getElementById("payName").value;
+  let phone = document.getElementById("payPhone").value;
+  let amount = document.getElementById("payAmount").value;
+  let reference = document.getElementById("payReference").value;
+
+  if (!name || !phone || !amount || !reference) {
+    alert("Jaza taarifa zote kwanza!");
+    return;
+  }
+
+  let payments = JSON.parse(localStorage.getItem("kinambaPayments") || "[]");
+
+  payments.push({
+    name, phone, amount, reference,
+    status: "Inasubiri uthibitisho"
+  });
+
+  localStorage.setItem("kinambaPayments", JSON.stringify(payments));
+
+  alert("Malipo yamehifadhiwa!");
+  showPayments();
+}
+
+function showPayments() {
+  let payments = JSON.parse(localStorage.getItem("kinambaPayments") || "[]");
+
+  document.getElementById("paymentList").innerHTML =
+    payments.map(p => `
+      <p>
+        Mteja: ${p.name}<br>
+        Simu: ${p.phone}<br>
+        Kiasi: TSh ${p.amount}<br>
+        Muamala: ${p.reference}<br>
+        Hali: ${p.status}
+      </p><hr>
+    `).join("");
+}
+
+showPayments();
 </script></body>
 </html>
