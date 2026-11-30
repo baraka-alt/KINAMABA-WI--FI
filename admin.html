@@ -142,5 +142,79 @@ displayCustomers();
 
 </script>
 
-</body>
+<div class="card">
+<h2>🎟️ VOUCHER MANAGEMENT</h2>
+
+<label>Chagua kifurushi:</label>
+
+<select id="duration">
+<option value="12 Hours">Saa 12</option>
+<option value="24 Hours">Saa 24</option>
+<option value="7 Days">Wiki 1</option>
+</select>
+
+<br><br>
+
+<label>Bei (TSh):</label>
+<input type="number" id="price" placeholder="Weka bei">
+
+<br><br>
+
+<button onclick="generateVoucher()">
+Generate Voucher
+</button>
+
+<h3>Voucher List</h3>
+<div id="voucherList"></div>
+</div>
+
+<script>
+let vouchers = JSON.parse(
+localStorage.getItem("kinambaVouchers") || "[]"
+);
+
+function generateVoucher() {
+let duration = document.getElementById("duration").value;
+let price = document.getElementById("price").value;
+
+if (!price || price <= 0) {
+alert("Weka bei sahihi");
+return;
+}
+
+let code = "KIN-" + Math.random().toString(36).substring(2,8).toUpperCase();
+
+vouchers.push({
+code: code,
+duration: duration,
+price: price,
+status: "Unused"
+});
+
+localStorage.setItem(
+"kinambaVouchers",
+JSON.stringify(vouchers)
+);
+
+showVouchers();
+}
+
+function showVouchers() {
+let output = "";
+
+vouchers.forEach((v,i) => {
+output += `
+<div class="card">
+<b>${v.code}</b><br>
+Muda: ${v.duration}<br>
+Bei: TSh ${v.price}<br>
+Hali: ${v.status}
+</div>`;
+});
+
+document.getElementById("voucherList").innerHTML = output;
+}
+
+showVouchers();
+</script></body>
 </html>
