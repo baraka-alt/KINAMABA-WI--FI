@@ -1,66 +1,161 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="sw">
 <head>
-    <title>Kinamba Wi-Fi</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KINAMBA WI-FI</title>
 
-    <style>
-        body {
-            background: #101820;
-            color: white;
-            font-family: Arial;
-            text-align: center;
-            padding: 40px 15px;
-        }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-        .box {
-            background: #1e293b;
-            padding: 25px;
-            border-radius: 15px;
-            max-width: 350px;
-            margin: auto;
-        }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #07152e, #123e65);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
 
-        input, button {
-            width: 90%;
-            padding: 13px;
-            margin: 10px 0;
-            border-radius: 7px;
-            border: none;
-        }
+.container {
+  width: 100%;
+  max-width: 390px;
+  background: white;
+  color: #14243a;
+  padding: 30px 22px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 10px 35px #0005;
+}
 
-        button {
-            background: #16a34a;
-            color: white;
-            font-weight: bold;
-        }
-    </style>
+.logo {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  color: #087bce;
+  margin: 5px 0;
+  font-size: 27px;
+}
+
+.subtitle {
+  color: #667085;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin: 10px 0;
+  border: 1px solid #ccd5df;
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #087bce;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 17px;
+  font-weight: bold;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #065b9b;
+}
+
+.payment {
+  margin-top: 25px;
+  padding: 15px;
+  background: #edf6ff;
+  border-radius: 10px;
+}
+
+.payment h3 {
+  color: #087bce;
+  margin-top: 0;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #777;
+}
+</style>
 </head>
 
 <body>
 
-<div class="box">
-    <h1>Kinamba Wi-Fi</h1>
+<div class="container">
 
-    <p>Welcome to Kinamba Wi-Fi</p>
+  <div class="logo">📶</div>
 
-    <p>Enter your voucher details</p>
+  <h1>KINAMBA WI-FI</h1>
 
-    <form>
-        <input type="text"
-        name="username"
-        placeholder="Voucher Username"
-        required>
+  <p class="subtitle">
+    Karibu kwenye huduma yetu ya Internet
+  </p>
 
-        <input type="password"
-        name="password"
-        placeholder="Voucher Password"
-        required>
+  <form id="loginForm">
 
-        <button type="submit">CONNECT</button>
-    </form>
+    <input
+      type="text"
+      id="voucher"
+      placeholder="Ingiza Voucher Code"
+      required
+    >
+
+    <button type="submit">
+      INGIA KWENYE INTERNET
+    </button>
+
+  </form>
+
+  <div class="payment">
+    <h3>Nunua Internet</h3>
+    <p>
+      Pata voucher yako kwa kufanya malipo
+      kupitia huduma yetu ya malipo.
+    </p>
+    <p><strong>Huduma ya malipo: M-Pesa</strong></p>
+  </div>
+
+  <div class="footer">
+    © 2026 KINAMBA WI-FI
+    <br>
+    Internet ya uhakika
+  </div>
 
 </div>
 
+<script>
+document.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const voucher = document.getElementById("voucher").value.trim();
+
+  if (voucher === "") {
+    alert("Tafadhali ingiza voucher yako.");
+    return;
+  }
+
+  alert("Voucher imepokelewa. Mfumo wa uthibitishaji utaunganishwa na router.");
+});
+</script>
+
 </body>
-</html>Create Kinamba Wi-Fi login page.
+</html>
