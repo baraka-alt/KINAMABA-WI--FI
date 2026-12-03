@@ -1,161 +1,130 @@
 
+
 <!DOCTYPE html>
 <html lang="sw">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KINAMBA WI-FI</title>
-
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+margin:0;padding:20px;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#07152e,#087bce);
+min-height:100vh;display:flex;
+align-items:center;justify-content:center;
 }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #07152e, #123e65);
-  color: white;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+.container{
+width:100%;max-width:420px;
+background:white;color:#14243a;
+padding:25px 20px;border-radius:18px;
+text-align:center;box-shadow:0 10px 35px #0005;
 }
-
-.container {
-  width: 100%;
-  max-width: 390px;
-  background: white;
-  color: #14243a;
-  padding: 30px 22px;
-  border-radius: 18px;
-  text-align: center;
-  box-shadow: 0 10px 35px #0005;
+.logo{font-size:42px}
+h1{color:#087bce;margin:5px}
+.subtitle{color:#667085;font-size:14px}
+h3{color:#087bce}
+.package{
+border:1px solid #d8e2ed;
+border-radius:10px;padding:13px;
+margin:9px 0;text-align:left;
+display:flex;justify-content:space-between;
+align-items:center;
 }
-
-.logo {
-  font-size: 42px;
-  margin-bottom: 10px;
+.package strong{color:#087bce}
+.package input{width:18px;height:18px}
+input[type=text]{
+width:100%;padding:14px;margin:10px 0;
+border:1px solid #ccd5df;border-radius:9px;
+font-size:16px;
 }
-
-h1 {
-  color: #087bce;
-  margin: 5px 0;
-  font-size: 27px;
+button{
+width:100%;padding:14px;
+background:#087bce;color:white;
+border:none;border-radius:9px;
+font-size:16px;font-weight:bold;
+margin-top:12px;
 }
-
-.subtitle {
-  color: #667085;
-  font-size: 14px;
-  margin-bottom: 25px;
+.payment{
+background:#edf6ff;padding:15px;
+border-radius:10px;margin-top:20px;
 }
-
-input {
-  width: 100%;
-  padding: 15px;
-  margin: 10px 0;
-  border: 1px solid #ccd5df;
-  border-radius: 9px;
-  font-size: 16px;
-}
-
-button {
-  width: 100%;
-  padding: 15px;
-  background: #087bce;
-  color: white;
-  border: none;
-  border-radius: 9px;
-  font-size: 17px;
-  font-weight: bold;
-  margin-top: 12px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #065b9b;
-}
-
-.payment {
-  margin-top: 25px;
-  padding: 15px;
-  background: #edf6ff;
-  border-radius: 10px;
-}
-
-.payment h3 {
-  color: #087bce;
-  margin-top: 0;
-}
-
-.footer {
-  margin-top: 25px;
-  font-size: 12px;
-  color: #777;
-}
+.payment p{font-size:14px}
+.footer{font-size:12px;color:#777;margin-top:20px}
 </style>
 </head>
-
 <body>
-
 <div class="container">
 
-  <div class="logo">📶</div>
+<div class="logo">📶</div>
+<h1>KINAMBA WI-FI</h1>
+<p class="subtitle">Karibu kwenye huduma yetu ya Internet</p>
 
-  <h1>KINAMBA WI-FI</h1>
+<h3>CHAGUA KIFURUSHI</h3>
 
-  <p class="subtitle">
-    Karibu kwenye huduma yetu ya Internet
-  </p>
+<label class="package">
+<span>Masaa 12</span>
+<strong>TSh 500</strong>
+<input type="radio" name="plan" value="500">
+</label>
 
-  <form id="loginForm">
+<label class="package">
+<span>Masaa 24</span>
+<strong>TSh 1,000</strong>
+<input type="radio" name="plan" value="1000">
+</label>
 
-    <input
-      type="text"
-      id="voucher"
-      placeholder="Ingiza Voucher Code"
-      required
-    >
+<label class="package">
+<span>Siku 2</span>
+<strong>TSh 2,000</strong>
+<input type="radio" name="plan" value="2000">
+</label>
 
-    <button type="submit">
-      INGIA KWENYE INTERNET
-    </button>
+<label class="package">
+<span>Wiki 1</span>
+<strong>TSh 3,000</strong>
+<input type="radio" name="plan" value="3000">
+</label>
 
-  </form>
+<label class="package">
+<span>Siku 15</span>
+<strong>TSh 5,000</strong>
+<input type="radio" name="plan" value="5000">
+</label>
 
-  <div class="payment">
-    <h3>Nunua Internet</h3>
-    <p>
-      Pata voucher yako kwa kufanya malipo
-      kupitia huduma yetu ya malipo.
-    </p>
-    <p><strong>Huduma ya malipo: M-Pesa</strong></p>
-  </div>
+<div class="payment">
+<h3>JINSI YA KULIPIA</h3>
+<p><b>HaloPesa:</b> 0614339659</p>
+<p><b>Airtel Money:</b> 0694169659</p>
+<p>Chagua kifurushi kisha lipia kupitia namba husika.</p>
+</div>
 
-  <div class="footer">
-    © 2026 KINAMBA WI-FI
-    <br>
-    Internet ya uhakika
-  </div>
+<h3>INGIA KWENYE INTERNET</h3>
+<form id="loginForm">
+<input type="text" id="voucher"
+placeholder="Ingiza Voucher Code" required>
+<button type="submit">INGIA KWENYE INTERNET</button>
+</form>
+
+<div class="footer">
+© 2026 KINAMBA WI-FI<br>
+Internet ya uhakika
+</div>
 
 </div>
 
 <script>
 document.getElementById("loginForm")
-.addEventListener("submit", function(event) {
-  event.preventDefault();
-
-  const voucher = document.getElementById("voucher").value.trim();
-
-  if (voucher === "") {
-    alert("Tafadhali ingiza voucher yako.");
-    return;
-  }
-
-  alert("Voucher imepokelewa. Mfumo wa uthibitishaji utaunganishwa na router.");
+.addEventListener("submit",function(e){
+e.preventDefault();
+let voucher=document.getElementById("voucher").value.trim();
+if(!voucher){
+alert("Ingiza Voucher yako");
+return;
+}
+alert("Voucher imepokelewa. Uthibitishaji wa router bado haujaunganishwa.");
 });
 </script>
-
 </body>
 </html>
